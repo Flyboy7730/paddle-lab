@@ -1,0 +1,269 @@
+{
+  "meta": {
+    "version": 1,
+    "description": "Source-of-truth catalog aligned with BasePaddle and Modification (src/physics.ts).",
+    "units": {
+      "mass": "grams",
+      "length": "mm",
+      "physicsInertia": "kg·mm² on all BasePaddle / inertia fields (divide by 10⁴ for kg·cm²)",
+      "catalogSwingWeight": "kg·cm² measured at 50.8 mm from butt (2 in pivot; matches DEFAULT_SWING_PIVOT_FROM_BUTT_MM)",
+      "catalogTwistWeight": "kg·cm² (converted ×10⁴ to kg·mm² for twistInertiaAboutComKgMm2)"
+    },
+    "paddleNotes": {
+      "swingInertiaAboutComKgMm2": "Derived from catalog SW at pivot: I_com = I_pivot − m_kg × (centerOfMassFromButtMm − 50.8)². Recompute if measured balance differs.",
+      "centerOfMassFromButtMm": "Measured balance preferred. J2FC+ uses length-based estimate (57% of length). Other models use 408 mm nominal length × 0.57 when only mass/SW/TW were available."
+    },
+    "proBenchmarksNote": "Tour Pro Benchmark ratings are 0–10 lab scores (same calibration as PaddleLab getPerformanceRatings). ghostTape.hours are analog clock positions on the paddle face for lead placement guides."
+  },
+  "proBenchmarks": [
+    {
+      "id": "anna-leigh-waters",
+      "label": "Anna Leigh Waters",
+      "groupId": "annas",
+      "groupLabel": "The Annas (Women's #1)",
+      "powerRating": 9.1,
+      "handSpeedRating": 8.4,
+      "stabilityRating": 8.2,
+      "ghostTape": { "hours": [12] }
+    },
+    {
+      "id": "anna-bright",
+      "label": "Anna Bright",
+      "groupId": "annas",
+      "groupLabel": "The Annas (Women's #1)",
+      "powerRating": 8.6,
+      "handSpeedRating": 8.2,
+      "stabilityRating": 8.5,
+      "ghostTape": { "hours": [3, 9] }
+    },
+    {
+      "id": "ben-johns",
+      "label": "Ben Johns",
+      "groupId": null,
+      "groupLabel": null,
+      "powerRating": 9.2,
+      "handSpeedRating": 7.5,
+      "stabilityRating": 8.6,
+      "ghostTape": { "hours": [12] }
+    },
+    {
+      "id": "catherine-parenteau",
+      "label": "Catherine Parenteau",
+      "groupId": null,
+      "groupLabel": null,
+      "powerRating": 8.3,
+      "handSpeedRating": 8.1,
+      "stabilityRating": 8.8,
+      "ghostTape": { "hours": [4, 8] }
+    },
+    {
+      "id": "jack-sock",
+      "label": "Jack Sock",
+      "groupId": null,
+      "groupLabel": null,
+      "powerRating": 8.9,
+      "handSpeedRating": 7.9,
+      "stabilityRating": 8.0,
+      "ghostTape": { "hours": [10, 2, 8, 4] }
+    },
+    {
+      "id": "tanner-tomassi",
+      "label": "Tanner Tomassi",
+      "groupId": null,
+      "groupLabel": null,
+      "powerRating": 8.5,
+      "handSpeedRating": 8.0,
+      "stabilityRating": 8.3,
+      "ghostTape": { "hours": [3, 9] }
+    }
+  ],
+  "paddles": [
+    {
+      "id": "honolulu-j2fc-plus",
+      "label": "Honolulu J2FC+",
+      "massGrams": 231,
+      "lengthMm": 411.5,
+      "widthMm": 198.1,
+      "centerOfMassFromButtMm": 234.555,
+      "centerOfMassSource": "estimatedFromLength",
+      "swingInertiaAboutComKgMm2": 1112200,
+      "twistInertiaAboutComKgMm2": 70000,
+      "catalogSwingWeightKgCm2": 112,
+      "catalogTwistWeightKgCm2": 7.0
+    },
+    {
+      "id": "honolulu-j2",
+      "label": "Honolulu J2",
+      "massGrams": 227,
+      "lengthMm": 408,
+      "lengthSource": "nominalWhenUnknown",
+      "centerOfMassFromButtMm": 232.56,
+      "centerOfMassSource": "estimatedFromLength",
+      "swingInertiaAboutComKgMm2": 1112501,
+      "twistInertiaAboutComKgMm2": 66300,
+      "catalogSwingWeightKgCm2": 112,
+      "catalogTwistWeightKgCm2": 6.63
+    },
+    {
+      "id": "honolulu-j2h",
+      "label": "Honolulu J2H",
+      "massGrams": 230,
+      "lengthMm": 408,
+      "lengthSource": "nominalWhenUnknown",
+      "centerOfMassFromButtMm": 232.56,
+      "centerOfMassSource": "estimatedFromLength",
+      "swingInertiaAboutComKgMm2": 1152402,
+      "twistInertiaAboutComKgMm2": 70600,
+      "catalogSwingWeightKgCm2": 116,
+      "catalogTwistWeightKgCm2": 7.06
+    },
+    {
+      "id": "joola-mod-ta-15-16mm",
+      "label": "Joola Mod-TA-15 (16mm)",
+      "massGrams": 233,
+      "lengthMm": 408,
+      "lengthSource": "nominalWhenUnknown",
+      "centerOfMassFromButtMm": 232.56,
+      "centerOfMassSource": "estimatedFromLength",
+      "swingInertiaAboutComKgMm2": 1172302,
+      "twistInertiaAboutComKgMm2": 70000,
+      "catalogSwingWeightKgCm2": 118,
+      "catalogTwistWeightKgCm2": 7.0
+    },
+    {
+      "id": "selkirk-luxx-control-air",
+      "label": "Selkirk Luxx Control Air",
+      "massGrams": 224,
+      "lengthMm": 408,
+      "lengthSource": "nominalWhenUnknown",
+      "centerOfMassFromButtMm": 232.56,
+      "centerOfMassSource": "estimatedFromLength",
+      "swingInertiaAboutComKgMm2": 1092600,
+      "twistInertiaAboutComKgMm2": 68000,
+      "catalogSwingWeightKgCm2": 110,
+      "catalogTwistWeightKgCm2": 6.8
+    }
+  ],
+  "undergrips": [
+    {
+      "id": "hesacore-white-original-gel",
+      "label": "Hesacore White (Original / Gel)",
+      "collection": "The Hesacore Collection",
+      "massGrams": 16.0,
+      "attachmentPointFromButtMm": 45,
+      "attachmentNote": "Approximate center of installed undergrip stack; adjust to your handle coverage.",
+      "notes": "High dampening, standard weight."
+    },
+    {
+      "id": "hesacore-carbon-black",
+      "label": "Hesacore Carbon (Black)",
+      "collection": "The Hesacore Collection",
+      "massGrams": 14.0,
+      "attachmentPointFromButtMm": 45,
+      "attachmentNote": "Approximate center of installed undergrip stack; adjust to your handle coverage.",
+      "notes": "Stiffer feel, lightweight."
+    },
+    {
+      "id": "hesacore-tour-edition-red",
+      "label": "Hesacore Tour Edition (Red)",
+      "collection": "The Hesacore Collection",
+      "massGrams": 18.0,
+      "attachmentPointFromButtMm": 45,
+      "attachmentNote": "Approximate center of installed undergrip stack; adjust to your handle coverage.",
+      "notes": "Maximum dampening and traction."
+    },
+    {
+      "id": "ethos-pro-undergrip",
+      "label": "Ethos Pro Undergrip",
+      "massGrams": 23.0,
+      "attachmentPointFromButtMm": 45,
+      "attachmentNote": "Approximate center of installed undergrip stack; adjust to your handle coverage."
+    }
+  ],
+  "weightedTapes": [
+    {
+      "id": "neobadge-lead-strip-50-8mm",
+      "label": "Neobadge Lead Strips",
+      "massGrams": 3.0,
+      "segmentLengthMm": 50.8,
+      "attachmentPointFromButtMm": 0,
+      "placement": "userDefined",
+      "placementNote": "Set attachmentPointFromButtMm to the strip center from butt before calling calculatePaddlePhysics. Each segment is 3.0 g per 50.8 mm (2 in)."
+    },
+    {
+      "id": "selkirk-tungsten-strip-8in",
+      "label": "Selkirk Tungsten",
+      "massGrams": 2.8,
+      "segmentLengthMm": 203.2,
+      "attachmentPointFromButtMm": 0,
+      "placement": "userDefined",
+      "placementNote": "Set attachmentPointFromButtMm to the strip center from butt before calling calculatePaddlePhysics. 2.8 g per 8 in (203.2 mm) strip."
+    },
+    {
+      "id": "pickleball-effect-tungsten-1g-precut",
+      "label": "Pickleball Effect Tungsten (1 g pre-cut)",
+      "massGrams": 1.0,
+      "attachmentPointFromButtMm": 0,
+      "placement": "userDefined",
+      "placementNote": "Set attachmentPointFromButtMm to the pad center from butt before calling calculatePaddlePhysics."
+    },
+    {
+      "id": "pickleball-effect-tungsten-3g-precut",
+      "label": "Pickleball Effect Tungsten (3 g pre-cut)",
+      "massGrams": 3.0,
+      "attachmentPointFromButtMm": 0,
+      "placement": "userDefined",
+      "placementNote": "Set attachmentPointFromButtMm to the pad center from butt before calling calculatePaddlePhysics."
+    }
+  ],
+  "buttCapWeights": [
+    {
+      "id": "cap-weight-3g",
+      "label": "Cap Weight 3 g",
+      "category": "Cap Weights",
+      "massGrams": 3,
+      "attachmentPointFromButtMm": 8,
+      "attachmentNote": "Approximate COM of installed butt-cap weight slightly inboard of butt cap."
+    },
+    {
+      "id": "cap-weight-5g",
+      "label": "Cap Weight 5 g",
+      "category": "Cap Weights",
+      "massGrams": 5,
+      "attachmentPointFromButtMm": 8,
+      "attachmentNote": "Approximate COM of installed butt-cap weight slightly inboard of butt cap."
+    },
+    {
+      "id": "cap-weight-6g",
+      "label": "Cap Weight 6 g",
+      "category": "Cap Weights",
+      "massGrams": 6,
+      "attachmentPointFromButtMm": 8,
+      "attachmentNote": "Approximate COM of installed butt-cap weight slightly inboard of butt cap."
+    },
+    {
+      "id": "cap-weight-10g",
+      "label": "Cap Weight 10 g",
+      "category": "Cap Weights",
+      "massGrams": 10,
+      "attachmentPointFromButtMm": 8,
+      "attachmentNote": "Approximate COM of installed butt-cap weight slightly inboard of butt cap."
+    },
+    {
+      "id": "cap-weight-15g",
+      "label": "Cap Weight 15 g",
+      "category": "Cap Weights",
+      "massGrams": 15,
+      "attachmentPointFromButtMm": 8,
+      "attachmentNote": "Approximate COM of installed butt-cap weight slightly inboard of butt cap."
+    },
+    {
+      "id": "cap-weight-20g",
+      "label": "Cap Weight 20 g",
+      "category": "Cap Weights",
+      "massGrams": 20,
+      "attachmentPointFromButtMm": 8,
+      "attachmentNote": "Approximate COM of installed butt-cap weight slightly inboard of butt cap."
+    }
+  ]
+}
